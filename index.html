@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Honors Biology Final Exam Study Guide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; color: #1a202c; line-height: 1.7; }
+
+  .cover {
+    background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 50%, #3182ce 100%);
+    color: white; text-align: center; padding: 60px 40px;
+    border-bottom: 6px solid #63b3ed;
+  }
+  .cover h1 { font-size: 2.8em; font-weight: 900; letter-spacing: 1px; margin-bottom: 10px; }
+  .cover .subtitle { font-size: 1.2em; opacity: 0.9; margin-bottom: 20px; }
+  .cover .badge { display: inline-block; background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.5); border-radius: 20px; padding: 8px 20px; font-size: 0.95em; margin: 5px; }
+
+  .toc { background: white; margin: 30px auto; max-width: 900px; border-radius: 12px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .toc h2 { color: #2b6cb0; font-size: 1.5em; margin-bottom: 15px; border-bottom: 2px solid #bee3f8; padding-bottom: 10px; }
+  .toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .toc-item { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 6px; background: #f7fafc; font-size: 0.9em; }
+  .toc-item a { color: #2b6cb0; text-decoration: none; font-weight: 600; }
+  .toc-item a:hover { text-decoration: underline; }
+  .toc-pct { background: #2b6cb0; color: white; border-radius: 10px; padding: 2px 8px; font-size: 0.8em; }
+
+  .unit { max-width: 900px; margin: 30px auto; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; }
+  .unit-header { padding: 20px 30px; color: white; }
+  .unit-header h2 { font-size: 1.6em; font-weight: 800; }
+  .unit-header .pct { font-size: 0.9em; opacity: 0.85; margin-top: 4px; }
+  .unit-body { padding: 25px 30px; }
+
+  /* Color themes per unit */
+  .color-sci   .unit-header { background: linear-gradient(135deg, #2c7a7b, #319795); }
+  .color-chem  .unit-header { background: linear-gradient(135deg, #6b46c1, #805ad5); }
+  .color-mol   .unit-header { background: linear-gradient(135deg, #c05621, #dd6b20); }
+  .color-cell  .unit-header { background: linear-gradient(135deg, #2b6cb0, #3182ce); }
+  .color-photo .unit-header { background: linear-gradient(135deg, #276749, #38a169); }
+  .color-div   .unit-header { background: linear-gradient(135deg, #b7791f, #d69e2e); }
+  .color-gen   .unit-header { background: linear-gradient(135deg, #9b2c2c, #c53030); }
+  .color-dna   .unit-header { background: linear-gradient(135deg, #1a365d, #2a4a7f); }
+  .color-evo   .unit-header { background: linear-gradient(135deg, #553c9a, #6b46c1); }
+  .color-eco   .unit-header { background: linear-gradient(135deg, #1a4731, #276749); }
+  .color-pig   .unit-header { background: linear-gradient(135deg, #702459, #97266d); }
+
+  h3 { color: #2d3748; font-size: 1.15em; font-weight: 700; margin: 22px 0 10px; padding-left: 12px; border-left: 4px solid #63b3ed; }
+  h4 { color: #4a5568; font-size: 1em; font-weight: 700; margin: 16px 0 8px; }
+  p { margin-bottom: 10px; color: #2d3748; }
+
+  .key-box {
+    background: #ebf8ff; border: 2px solid #90cdf4; border-radius: 8px;
+    padding: 14px 18px; margin: 12px 0;
+  }
+  .key-box .label { font-weight: 800; color: #2b6cb0; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+
+  .warn-box {
+    background: #fffaf0; border: 2px solid #f6ad55; border-radius: 8px;
+    padding: 14px 18px; margin: 12px 0;
+  }
+  .warn-box .label { font-weight: 800; color: #c05621; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+
+  .green-box {
+    background: #f0fff4; border: 2px solid #9ae6b4; border-radius: 8px;
+    padding: 14px 18px; margin: 12px 0;
+  }
+  .green-box .label { font-weight: 800; color: #276749; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+
+  .def-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.93em; }
+  .def-table th { background: #2b6cb0; color: white; padding: 10px 14px; text-align: left; font-weight: 700; }
+  .def-table td { padding: 9px 14px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  .def-table tr:nth-child(even) td { background: #f7fafc; }
+  .def-table tr:hover td { background: #ebf8ff; }
+  .def-table .term { font-weight: 700; color: #2b6cb0; }
+
+  .steps { counter-reset: steps; list-style: none; margin: 10px 0; }
+  .steps li { counter-increment: steps; padding: 8px 12px 8px 46px; position: relative; margin-bottom: 6px; background: #f7fafc; border-radius: 6px; }
+  .steps li::before { content: counter(steps); position: absolute; left: 12px; background: #2b6cb0; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85em; top: 50%; transform: translateY(-50%); }
+
+  .bullets { list-style: none; margin: 8px 0; padding: 0; }
+  .bullets li { padding: 5px 5px 5px 22px; position: relative; }
+  .bullets li::before { content: "▸"; position: absolute; left: 4px; color: #3182ce; font-size: 0.9em; }
+
+  .eq-box { background: #1a365d; color: #90cdf4; font-family: monospace; font-size: 1.1em; padding: 14px 20px; border-radius: 8px; margin: 12px 0; text-align: center; letter-spacing: 1px; }
+
+  .compare-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.92em; }
+  .compare-table th { padding: 10px 14px; text-align: center; font-weight: 700; color: white; }
+  .compare-table th:first-child { background: #4a5568; }
+  .compare-table th:nth-child(2) { background: #2b6cb0; }
+  .compare-table th:nth-child(3) { background: #276749; }
+  .compare-table td { padding: 9px 14px; border: 1px solid #e2e8f0; text-align: center; }
+  .compare-table tr:nth-child(even) td { background: #f7fafc; }
+
+  .tip { background: #f0fff4; border-left: 4px solid #38a169; padding: 10px 16px; border-radius: 0 8px 8px 0; margin: 10px 0; font-style: italic; color: #276749; font-size: 0.93em; }
+
+  .punnett-example { background: #faf5ff; border: 2px solid #d6bcfa; border-radius: 8px; padding: 16px; margin: 12px 0; }
+  .punnett-example h4 { color: #553c9a; }
+  .pgrid { display: inline-grid; grid-template-columns: 50px 50px 50px; gap: 2px; margin: 8px 0; }
+  .pgrid div { border: 1px solid #805ad5; padding: 8px; text-align: center; font-weight: 700; font-size: 1em; background: white; border-radius: 3px; }
+  .pgrid .header { background: #805ad5; color: white; }
+
+  .phase-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 12px 0; }
+  .phase-card { background: #ebf8ff; border: 2px solid #90cdf4; border-radius: 8px; padding: 12px; text-align: center; }
+  .phase-card .name { font-weight: 800; color: #2b6cb0; font-size: 0.95em; margin-bottom: 6px; }
+  .phase-card .desc { font-size: 0.85em; color: #4a5568; }
+
+  .mem-trick { background: #fffaf0; border: 2px dashed #f6ad55; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .mem-trick .label { font-weight: 800; color: #c05621; font-size: 0.85em; }
+
+  @media print {
+    body { background: white; }
+    .unit { box-shadow: none; border: 1px solid #e2e8f0; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>🧬 Honors Biology Final Exam</h1>
+  <div class="subtitle">Complete Study Guide — Every Topic, Every Detail</div>
+  <div>
+    <span class="badge">📚 11 Units</span>
+    <span class="badge">🔬 Science Skills → Ecology</span>
+    <span class="badge">🐷 Fetal Pig Dissection</span>
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <h2>📋 Table of Contents (with Exam Weight)</h2>
+  <div class="toc-grid">
+    <div class="toc-item"><a href="#sci">Science Skills & Experimental Design</a><span class="toc-pct">4%</span></div>
+    <div class="toc-item"><a href="#chem">Chemistry of Life</a><span class="toc-pct">5%</span></div>
+    <div class="toc-item"><a href="#mol">Macromolecules & Enzymes</a><span class="toc-pct">9%</span></div>
+    <div class="toc-item"><a href="#cell">Cell Structure & Transport</a><span class="toc-pct">9%</span></div>
+    <div class="toc-item"><a href="#photo">Photosynthesis</a><span class="toc-pct">4%</span></div>
+    <div class="toc-item"><a href="#resp">Cellular Respiration</a><span class="toc-pct">4%</span></div>
+    <div class="toc-item"><a href="#div">Cell Division (Mitosis & Meiosis)</a><span class="toc-pct">5%</span></div>
+    <div class="toc-item"><a href="#gen">Genetics & Heredity</a><span class="toc-pct">6%</span></div>
+    <div class="toc-item"><a href="#dna">DNA, RNA & Protein Synthesis</a><span class="toc-pct">7%</span></div>
+    <div class="toc-item"><a href="#evo">Evolution & Speciation</a><span class="toc-pct">18%</span></div>
+    <div class="toc-item"><a href="#eco">Ecology</a><span class="toc-pct">23%</span></div>
+    <div class="toc-item"><a href="#pig">Fetal Pig Dissection</a><span class="toc-pct">4%</span></div>
+  </div>
+</div>
+
+<!-- ===================== UNIT 1: SCIENCE SKILLS ===================== -->
+<div class="unit color-sci" id="sci">
+  <div class="unit-header">
+    <h2>🔬 Unit 1: Science Skills & Experimental Design</h2>
+    <div class="pct">Exam Weight: 4% — Ch. 1: Experimental Design, Microscope, Levels of Organization</div>
+  </div>
+  <div class="unit-body">
+
+    <h3>The Scientific Method — 8 Steps</h3>
+    <ol class="steps">
+      <li><strong>Ask a Question</strong> — Identify what you want to investigate</li>
+      <li><strong>State Observations</strong> — Notice and describe events or processes in careful, orderly ways</li>
+      <li><strong>Form a Hypothesis</strong> — A possible explanation for a set of observations OR an answer to a scientific question. Written as "If…Then…" statements. Must be <em>testable and falsifiable</em>.</li>
+      <li><strong>Design an Experiment</strong> — A procedure designed to test the hypothesis</li>
+      <li><strong>Collect Data</strong> — Collect evidence and information from the experiment</li>
+      <li><strong>Inferences/Interpretation</strong> — A logical interpretation based on prior knowledge</li>
+      <li><strong>Form a Conclusion</strong> — Results from evidence and experiment. NEVER say "my hypothesis is true/correct" — say "hypothesis is <em>supported</em> or <em>not supported</em>"</li>
+      <li><strong>Retest / Communicate Results</strong> — Experiments must be repeated to verify results</li>
+    </ol>
+
+    <div class="warn-box">
+      <div class="label">⚠️ Key Distinction: Hypothesis vs. Theory</div>
+      <strong>Hypothesis:</strong> A possible answer — not yet tested fully. A testable prediction.<br>
+      <strong>Theory:</strong> A well-tested explanation supported by vast experimental evidence over a long period of time. Works when applied practically. Provides basis for new hypotheses.
+    </div>
+
+    <h3>Variables & Controls</h3>
+    <table class="def-table">
+      <tr><th>Term</th><th>Definition</th><th>Example (Harry the Cat)</th></tr>
+      <tr><td class="term">Independent Variable</td><td>The factor the experimenter <strong>changes/manipulates</strong> to observe what happens. Only ONE per valid experiment.</td><td>TV being on or off</td></tr>
+      <tr><td class="term">Dependent Variable</td><td>The factor that is <strong>measured or observed</strong> — what changes as a result</td><td>Amount of food eaten</td></tr>
+      <tr><td class="term">Control Variables (Constants)</td><td>Factors kept the <strong>same</strong> so they don't affect the outcome</td><td>Same cat (Harry), same food type, same time given</td></tr>
+      <tr><td class="term">Control Group</td><td>The group NOT being tested — used as a <strong>benchmark for comparison</strong></td><td>Day with TV off</td></tr>
+      <tr><td class="term">Experimental Group</td><td>The group that IS manipulated — contains the variable being tested</td><td>Day with TV on</td></tr>
+    </table>
+
+    <div class="key-box">
+      <div class="label">📝 Harry the Cat Example — Solved</div>
+      <strong>Hypothesis:</strong> If the TV is left on, Harry the cat will eat more food.<br>
+      <strong>Independent Variable:</strong> TV being on/off<br>
+      <strong>Dependent Variable:</strong> Amount of food eaten<br>
+      <strong>Control Variables:</strong> Same cat, same food type, same amount of food (0.25 kg), same time (4 hours)<br>
+      <strong>Result:</strong> TV on → 0.17 kg eaten; TV off → 0.13 kg eaten. Hypothesis is <em>supported</em>.
+    </div>
+
+    <h3>Data: Quantitative vs. Qualitative</h3>
+    <ul class="bullets">
+      <li><strong>Quantitative data:</strong> Numbers/measurements (e.g., 0.08 kg of food left)</li>
+      <li><strong>Qualitative data:</strong> Descriptive observations (e.g., the cat seemed more active)</li>
+      <li>Data must be organized into charts, tables, or graphs</li>
+      <li>The independent variable ALWAYS goes on the <strong>X-axis</strong></li>
+      <li>Data must be statistically re-worked (averages) to minimize random error</li>
+      <li>Multiple trials per independent variable increase reliability</li>
+    </ul>
+
+    <h3>Microscope</h3>
+    <ul class="bullets">
+      <li><strong>Total magnification</strong> = Ocular lens power × Objective lens power</li>
+      <li>Example: 10x ocular × 40x objective = <strong>400x total magnification</strong></li>
+      <li>Use <strong>coarse adjustment only on LOW power</strong> — never on high power (it will crash the lens into the slide)</li>
+      <li>When switching to high power, use the <strong>fine adjustment only</strong></li>
+    </ul>
+
+    <h3>8 Characteristics of Life</h3>
+    <div class="phase-cards">
+      <div class="phase-card"><div class="name">DNA</div><div class="desc">Has genetic code</div></div>
+      <div class="phase-card"><div class="name">Grow & Develop</div><div class="desc">Increases in size/complexity</div></div>
+      <div class="phase-card"><div class="name">Reproduce</div><div class="desc">Sexual or asexual</div></div>
+      <div class="phase-card"><div class="name">Made of Cells</div><div class="desc">Basic unit of life</div></div>
+      <div class="phase-card"><div class="name">Obtain & Use Energy</div><div class="desc">Autotroph or heterotroph</div></div>
+      <div class="phase-card"><div class="name">Respond to Environment</div><div class="desc">Reacts to stimuli</div></div>
+      <div class="phase-card"><div class="name">Maintain Stable Environment</div><div class="desc">Homeostasis</div></div>
+      <div class="phase-card"><div class="name">Evolve</div><div class="desc">Change over time</div></div>
+    </div>
+
+    <div class="key-box">
+      <div class="label">🏗️ Levels of Organization (smallest → largest)</div>
+      <strong>Cell → Tissue → Organ → Organ System → Organism</strong><br>
+      Tissue = cells working together | Organ = tissues working together | Organ System = organs working together
+    </div>
+
+    <p><strong>Homeostasis:</strong> The process by which a cell or organism keeps its internal <em>balance</em>. Organisms respond to stimuli like temperature, water, blood pressure, and food supplies to maintain this balance.</p>
+
+  </div>
+</div>
+
+<!-- ===================== UNIT 2: CHEMISTRY ===================== -->
+<div class="unit color-chem" id="chem">
+  <div class="unit-header">
+    <h2>⚗️ Unit 2: Chemistry of Life</h2>
+    <div class="pct">Exam Weight: 5% — Ch. 2: The Chemical Basis for Life</div>
+  </div>
+  <div class="unit-body">
+
+    <h3>Atoms — The Basic Unit of Matter</h3>
+    <table class="def-table">
+      <tr><th>Particle</th><th>Charge</th><th>Location</th><th>Represented By</th></tr>
+      <tr><td class="term">Proton</td><td>Positive (+)</td><td>Nucleus</td><td>Atomic number (# of protons)</td></tr>
+      <tr><td class="term">Neutron</td><td>Neutral (0)</td><td>Nucleus</td><td>Mass number − atomic number</td></tr>
+      <tr><td class="term">Electron</td><td>Negative (−)</td><td>Electron shells (orbiting nucleus)</td><td>Atomic number = # of electrons (in neutral atom)</td></tr>
+    </table>
+
+    <div class="key-box">
+      <div class="label">🔢 Key Formulas</div>
+      <strong>Atomic Number</strong> = number of protons<br>
+      <strong>Mass Number</strong> = protons + neutrons<br>
+      <strong>Neutrons</strong> = mass number − atomic number
+    </div>
+
+    <h3>Isotopes</h3>
+    <p>Isotopes are atoms of the same element with the <strong>same number of protons but different numbers of neutrons</strong>.</p>
+    <div class="key-box">
+      <div class="label">Example: Nitrogen Isotopes</div>
+      <strong>Nitrogen-14:</strong> 7 protons, 7 electrons, 7 neutrons<br>
+      <strong>Nitrogen-15:</strong> 7 protons, 7 electrons, 8 neutrons
+    </div>
+
+    <h3>Ions & Charges</h3>
+    <ul class="bullets">
+      <li>An atom that <strong>gains an electron</strong> → becomes <strong>negatively charged</strong> (anion)</li>
+      <li>An atom that <strong>loses an electron</strong> → becomes <strong>positively charged</strong> (cation)</li>
+      <li>Charged atoms are called <strong>ions</strong></li>
+    </ul>
+
+    <h3>Chemical Bonds</h3>
+    <table class="def-table">
+      <tr><th>Bond Type</th><th>How It Works</th><th>Example</th></tr>
+      <tr><td class="term">Ionic Bond</td><td><strong>Transfers</strong> electrons from one atom to another. Creates ions (+ and −). Losing electrons = positive ion. Gaining electrons = negative ion.</td><td>NaCl (Na⁺Cl⁻) — table salt</td></tr>
+      <tr><td class="term">Covalent Bond</td><td><strong>Shares</strong> electrons between atoms of different elements.</td><td>H₂O — water</td></tr>
+    </table>
+
+  </div>
+</div>
+
+<!-- ===================== UNIT 3: MACROMOLECULES ===================== -->
+<div class="unit color-mol" id="mol">
+  <div class="unit-header">
+    <h2>🧪 Unit 3: Macromolecules & Enzymes</h2>
+    <div class="pct">Exam Weight: 9% — Ch. 3: The Molecules of Cells</div>
+  </div>
+  <div class="unit-body">
+
+    <h3>The 4 Macromolecules</h3>
+    <p>Each macromolecule is made up of repeating subunits called <strong>monomers</strong>.</p>
+    <table class="def-table">
+      <tr><th>Macromolecule</th><th>Monomer(s)</th><th>Elements</th><th>Example</th><th>Function</th></tr>
+      <tr><td class="term">Carbohydrates</td><td>Monosaccharides (simple sugars)</td><td>C, H, O</td><td>Glucose, starch</td><td>Main source of energy (quick energy)</td></tr>
+      <tr><td class="term">Lipids</td><td>Glycerol + fatty acids</td><td>C, H, O</td><td>Fats, oils, waxes</td><td>Store energy long-term; make membranes</td></tr>
+      <tr><td class="term">Nucleic Acids</td><td>Nucleotides</td><td>C, H, O, N, P</td><td>DNA, RNA</td><td>Store and transmit genetic information</td></tr>
+      <tr><td class="term">Proteins</td><td>Amino acids</td><td>C, H, O, N</td><td>Enzymes, antibodies</td><td>Control rate of reactions; structure; transport</td></tr>
+    </table>
+
+    <h3>Enzymes</h3>
+    <p>Enzymes are biological <strong>catalysts</strong> — they speed up chemical reactions in living organisms by <strong>lowering the activation energy</strong> needed to start the reaction. They are NOT used up in the reaction.</p>
+
+    <div class="compare-table" style="margin-bottom:0">
+      <table class="compare-table">
+        <tr><th>Type</th><th>Catalyst</th><th>Enzyme</th></tr>
+        <tr><td>Works with</td><td>Non-living things</td><td>Living things</td></tr>
+        <tr><td>Example</td><td>Home soda maker</td><td>Potato extract lab</td></tr>
+      </table>
+    </div>
+
+    <h3>4 Uses of Enzymes</h3>
+    <ul class="bullets">
+      <li>Speed up chemical reactions</li>
+      <li>Control chemical pathways</li>
+      <li>Making cellular material</li>
+      <li>Releasing energy</li>
+    </ul>
+
+    <h3>Factors That Affect Enzyme Function</h3>
+    <ul class="bullets">
+      <li><strong>pH</strong> — Each enzyme has an optimal pH. Too high/low → enzyme denatures (unfolds and stops working)</li>
+      <li><strong>Temperature</strong> — Too hot → denatures; too cold → slows down</li>
+    </ul>
+
+    <h3>Enzyme-Substrate Complex</h3>
+    <ol class="steps">
+      <li>The <strong>substrate</strong> (reactant) enters the enzyme's <strong>active site</strong> (the specific binding spot on the enzyme)</li>
+      <li>The enzyme and substrate form an <strong>enzyme-substrate complex</strong></li>
+      <li>The reaction occurs — the substrate is converted into <strong>products</strong></li>
+      <li>The <strong>enzyme is released unchanged</strong> and can be reused</li>
+    </ol>
+    <div class="tip">Think of the enzyme as a lock and the substrate as the key — only the right key fits the right lock (the "lock and key" model).</div>
+
+  </div>
+</div>
+
+<!-- ===================== UNIT 4: CELL STRUCTURE & TRANSPORT ===================== -->
+<div class="unit color-cell" id="cell">
+  <div class="unit-header">
+    <h2>🔵 Unit 4: Cell Structure & Membrane Transport</h2>
+    <div class="pct">Exam Weight: 9% — Ch. 4/5: Cell Structure and Function</div>
+  </div>
+  <div class="unit-body">
+
+    <h3>Prokaryotes vs. Eukaryotes</h3>
+    <table class="compare-table">
+      <tr><th>Feature</th><th>Prokaryotes</th><th>Eukaryotes</th></tr>
+      <tr><td>Size</td><td>Small</td><td>Larger, more complex</td></tr>
+      <tr><td>Nucleus</td><td>NO membrane-bound nucleus — DNA floats freely</td><td>YES — nucleus separates genetic material</td></tr>
+      <tr><td>Organelles</td><td>None (no membrane-bound)</td><td>Contains organelles</td></tr>
+      <tr><td>Examples</td><td>Bacteria</td><td>Plants, animals, fungi, protists</td></tr>
+    </table>
+
+    <h3>Cell Organelles & Functions</h3>
+    <table class="def-table">
+      <tr><th>Organelle</th><th>Function</th><th>Found In</th></tr>
+      <tr><td class="term">Nucleus</td><td>Control center of all cell activity; contains all the cell's DNA (hereditary material)</td><td>Eukaryotes</td></tr>
+      <tr><td class="term">Nucleolus</td><td>Dense region inside the nucleus where assembly of ribosomes begins</td><td>Eukaryotes</td></tr>
+      <tr><td class="term">Nuclear Membrane</td><td>Surrounds and protects the nucleus; controls what enters/exits</td><td>Eukaryotes</td></tr>
+      <tr><td class="term">Ribosomes</td><td>Site of protein synthesis — where amino acids are assembled into proteins</td><td>All cells</td></tr>
+      <tr><td class="term">Rough ER</td><td>Studded with ribosomes; makes and processes proteins</td><td>Eukaryotes</td></tr>
+      <tr><td class="term">Smooth ER</td><td>No ribosomes; makes lipids, detoxification</td><td>Eukaryotes</td></tr>
+      <tr><td class="term">Golgi Apparatus</td><td>Sorts, modifies, and packages proteins/materials from the ER for storage or release (like a post office)</td><td>Eukaryotes</td></tr>
+      <tr><td class="term">Mitochondria</td><td>Converts chemical energy in food into usable ATP energy — "powerhouse of the cell"</td><td>Eukaryotes</td></tr>
+      <tr><td class="term">Chloroplast</td><td>Captures sunlight and converts it into chemical energy (photosynthesis)</td><td>Plant cells only</td></tr>
+      <tr><td class="term">Cell Membrane</td><td>Selectively permeable barrier — structure, protection, and controls what enters/exits</td><td>All cells</td></tr>
+      <tr><td class="term">Cell Wall</td><td>Strong supporting layer OUTSIDE the cell membrane</td><td>Plants, fungi, bacteria</td></tr>
+      <tr><td class="term">Vacuole</td><td>Storage of water, food, or waste. Central vacuole in plants is large.</td><td>Plants (large), animals (small)</td></tr>
+      <tr><td class="term">Lysosome</td><td>Contains digestive enzymes; breaks down old/damaged organelles and waste</td><td>Animal cells</td></tr>
+      <tr><td class="term">Centrioles</td><td>Help organize cell division (mitosis)</td><td>Animal cells</td></tr>
+      <tr><td class="term">Vesicle</td><td>Small membrane sac for transporting materials</td><td>Eukaryotes</td></tr>
+    </table>
+
+    <h3>Cell Membrane Structure</h3>
+    <p>The cell membrane is made of a <strong>phospholipid bilayer</strong> — two layers of phospholipids.</p>
+    <ul class="bullets">
+      <li><strong>Hydrophilic head</strong> — "loves water" — faces outward toward water</li>
+      <li><strong>Hydrophobic tail</strong> — "hates water" — faces inward away from water</li>
+      <li><strong>Proteins</strong> act as channels — they allow/help materials move from one side to another</li>
+      <li>Carbohydrate chains on the outside help with cell recognition</li>
+    </ul>
+    <p><strong>3 Functions of the cell membrane:</strong> Structure | Selectively permeable | Protection</p>
+    <p><strong>Selectively permeable</strong> means the membrane <em>allows certain materials in and out</em> but not others.</p>
+
+    <h3>Passive Transport (Does NOT use energy)</h3>
+    <table class="def-table">
+      <tr><th>Type</th><th>What Moves</th><th>How</th></tr>
+      <tr><td class="term">Diffusion</td><td>Any molecule</td><td>Moves from HIGH concentration → LOW concentration (with the gradient)</td></tr>
+      <tr><td class="term">Osmosis</td><td>Water molecules only</td><td>Water moves from HIGH water concentration → LOW water concentration (across a membrane)</td></tr>
+      <tr><td class="term">Facilitated Diffusion</td><td>Large, charged molecules</td><td>Uses protein channels to cross the membrane (still HIGH → LOW, no energy used)</td></tr>
+    </table>
+
+    <h3>Osmosis & Solutions — MUST KNOW</h3>
+    <table class="def-table">
+      <tr><th>Solution Type</th><th>Concentration</th><th>Water Movement</th><th>What Happens to Cell</th></tr>
+      <tr><td class="term">Isotonic</td><td>SAME concentration on both sides</td><td>Equal water movement in and out</td><td>Cell stays the same — no net change</td></tr>
+      <tr><td class="term">Hypertonic</td><td>More solute OUTSIDE the cell (less water outside)</td><td>Water moves OUT of the cell</td><td>Cell SHRINKS (crenation in animal cells, plasmolysis in plant cells)</td></tr>
+      <tr><td class="term">Hypotonic</td><td>Less solute OUTSIDE the cell (more water outside)</td><td>Water moves INTO the cell</td><td>Cell SWELLS (may burst in animal cells — lysis)</td></tr>
+    </table>
+    <div class="mem-trick"><div class="label">🧠 Memory Trick</div><strong>HyperTONIC = TONIC water is salty = lots of solute outside = water exits cell → cell shrinks.</strong> <br>"Hyper" sounds like "HyPEr exit" — water exits!</div>
+
+    <h3>Active Transport (DOES use energy)</h3>
+    <ul class="bullets">
+      <li>Moves molecules from <strong>LOW concentration → HIGH concentration</strong> (against the gradient)</li>
+      <li>Uses <strong>protein pumps</strong> and requires <strong>ATP energy</strong></li>
+      <li><strong>Endocytosis:</strong> Cell takes in materials by wrapping membrane around them (cell EATING/drinking)</li>
+      <li><strong>Exocytosis:</strong> Cell releases materials by fusing a vesicle with the membrane (cell EXPELLING)</li>
+    </ul>
+
+    <div class="tip">Memory: <strong>Endo</strong> = <strong>In</strong>to the cell | <strong>Exo</strong> = <strong>Ex</strong>it the cell</div>
+
+    <h3>Cell Communication</h3>
+    <p>Cells communicate by sending <strong>chemical signals</strong> to one another, received by <strong>receptors</strong> on other cells.</p>
+
+  </div>
+</div>
+
+<!-- ===================== UNIT 5: PHOTOSYNTHESIS ===================== -->
+<div class="unit color-photo" id="photo">
+  <div class="unit-header">
+    <h2>🌿 Unit 5: Photosynthesis</h2>
+    <div class="pct">Exam Weight: 4% — Ch. 7: Photosynthesis</div>
+  </div>
+  <div class="unit-body">
+
+    <h3>What is Photosynthesis?</h3>
+    <p>Photosynthesis is the process by which plants convert <strong>light energy into chemical energy</strong> (stored in glucose). It happens in the <strong>chloroplast</strong>.</p>
+
+    <div class="eq-box">6CO₂ + 6H₂O + Light Energy → C₆H₁₂O₆ (glucose) + 6O₂</div>
+
+    <h3>ATP — Energy Currency</h3>
+    <ul class="bullets">
+      <li>ATP (Adenosine Triphosphate) is used to <strong>store and release energy</strong></li>
+      <li>Energy is released when the bond between phosphate groups is <strong>broken</strong></li>
+      <li>ATP → ADP + Pᵢ releases energy | ADP + Pᵢ + energy → ATP stores energy</li>
+    </ul>
+
+    <h3>Pigments in Photosynthesis</h3>
+    <ul class="bullets">
+      <li><strong>Pigments</strong> = light-absorbing molecules</li>
+      <li>Found in <strong>chlorophyll</strong></li>
+      <li><strong>3 pigments in plants:</strong> Chlorophyll a, Chlorophyll b, Carotenoids</li>
+    </ul>
+
+    <h3>Two Stages of Photosynthesis</h3>
+    <table class="def-table">
+      <tr><th>Stage</th><th>Location in Chloroplast</th><th>What Happens</th><th>Inputs</th><th>Outputs</th></tr>
+      <tr><td class="term">Light-Dependent Reactions</td><td><strong>Thylakoid</strong> membranes</td><td>Light energy is captured and used to split water; produces ATP and NADPH</td><td>Light, H₂O, ADP, NADP⁺</td><td>ATP, NADPH, O₂</td></tr>
+      <tr><td class="term">Light-Independent Reactions (Calvin Cycle)</td><td><strong>Stroma</strong></td><td>Uses ATP and NADPH to convert CO₂ into glucose (sugar)</td><td>CO₂, ATP, NADPH</td><td>Glucose (C₆H₁₂O₆)</td></tr>
+    </table>
+
+    <div class="mem-trick"><div class="label">🧠 Memory Trick</div><strong>ThyLAKoid = LAKE = needs LIGHT (water in a lake reflects light)</strong><br><strong>STROMA = in the dark room where sugar is made</strong></div>
+
+  </div>
+</div>
+
+<!-- ===================== UNIT 6: CELLULAR RESPIRATION ===================== -->
+<div class="unit color-photo" id="resp">
+  <div class="unit-header" style="background: linear-gradient(135deg, #744210, #c05621);">
+    <h2>🔥 Unit 6: Cellular Respiration</h2>
+    <div class="pct">Exam Weight: 4% — Ch. 6: Cellular Respiration</div>
+  </div>
+  <div class="unit-body">
+
+    <h3>What is Cellular Respiration?</h3>
+    <p>Cellular respiration is the process of <strong>releasing energy from food (glucose) in the presence of oxygen</strong> to produce ATP.</p>
+
+    <div class="eq-box">C₆H₁₂O₆ (glucose) + 6O₂ → 6CO₂ + 6H₂O + ATP (energy)</div>
+
+    <h3>Stages of Cellular Respiration</h3>
+    <table class="def-table">
+      <tr><th>Stage</th><th>Location</th><th>Oxygen Needed?</th><th>What Happens</th></tr>
+      <tr><td class="term">Glycolysis</td><td><strong>Cytoplasm</strong></td><td>No</td><td>Glucose (6C) is split into 2 pyruvate molecules. Produces a small amount of ATP.</td></tr>
+      <tr><td class="term">Krebs Cycle</td><td><strong>Mitochondria</strong> (matrix)</td><td>Yes</td><td>Pyruvate broken down further; releases CO₂; produces electron carriers (NADH, FADH₂)</td></tr>
+      <tr><td class="term">Electron Transport Chain (ETC)</td><td><strong>Mitochondria</strong> (inner membrane)</td><td>Yes</td><td>Uses electrons from Krebs to pump H⁺ ions; produces the most ATP; O₂ is final electron acceptor, forming water</td></tr>
+    </table>
+
+    <h3>Fermentation — When No Oxygen is Available</h3>
+    <p>When oxygen is NOT available, organisms generate energy through <strong>fermentation</strong> — an anaerobic process.</p>
+    <ul class="bullets">
+      <li><strong>Lactic acid fermentation:</strong> Occurs in muscle cells during intense exercise. Glucose → lactic acid. Causes muscle soreness.</li>
+      <li><strong>Alcoholic fermentation:</strong> Occurs in yeast. Glucose → ethanol + CO₂. Used in baking and brewing.</li>
+    </ul>
+
+    <h3>Photosynthesis vs. Cellular Respiration</h3>
+    <p>They are essentially <strong>opposites of each other</strong> — what one produces, the other consumes.</p>
+    <table class="compare-table">
+      <tr><th>Feature</th><th>Photosynthesis</th><th>Cellular Respiration</th></tr>
+      <tr><td>Purpose</td><td>Makes food/stores energy</td><td>Breaks down food/releases energy</td></tr>
+      <tr><td>Reactants</td><td>CO₂ + H₂O + light</td><td>Glucose + O₂</td></tr>
+      <tr><td>Products</td><td>Glucose + O₂</td><td>CO₂ + H₂O + ATP</td></tr>
+      <tr><td>Location</td><td>Chloroplast</td><td>Cytoplasm + Mitochondria</td></tr>
+      <tr><td>Who does it</td><td>Plants, algae (autotrophs)</td><td>All living organisms</td></tr>
+    </table>
+
+  </div>
+</div>
+
+<!-- ===================== UNIT 7: CELL DIVISION ===================== -->
+<div class="unit color-div" id="div">
+  <div class="unit-header">
+    <h2>🔄 Unit 7: Cell Division — Mitosis & Meiosis</h2>
+    <div class="pct">Exam Weight: 5% — Ch. 8: Cell Cellular Reproduction and Genetics</div>
+  </div>
+  <div class="unit-body">
+
+    <h3>The Cell Cycle</h3>
+    <p>The cell cycle has two main phases: <strong>Interphase</strong> (growth & preparation) and <strong>Mitotic Phase</strong> (division).</p>
+
+    <h4>Interphase (G1 → S → G2)</h4>
+    <ul class="bullets">
+      <li><strong>G1 (Gap 1):</strong> Cell grows; normal cell functions occur</li>
+      <li><strong>S (Synthesis):</strong> DNA replication — the DNA is copied</li>
+      <li><strong>G2 (Gap 2):</strong> Cell prepares for division (grows more, makes organelles)</li>
+    </ul>
+    <div class="tip">Most of a cell's life is spent in Interphase — growth and preparation for division.</div>
+
+    <h3>Mitosis — 5 Stages (PMAT + C)</h3>
+    <div class="phase-cards">
+      <div class="phase-card"><div class="name">Prophase</div><div class="desc">Chromosomes condense and become visible. Nuclear membrane disappears. Spindle fibers form.</div></div>
+      <div class="phase-card"><div class="name">Metaphase</div><div class="desc">Chromosomes LINE UP in the MIDDLE of the cell along the metaphase plate.</div></div>
+      <div class="phase-card"><div class="name">Anaphase</div><div class="desc">Sister chromatids SEPARATE and are pulled to opposite poles of the cell.</div></div>
+      <div class="phase-card"><div class="name">Telophase</div><div class="desc">Chromosomes reach the poles and begin to uncoil. Nuclear membrane reforms around each set.</div></div>
+      <div class="phase-card"><div class="name">Cytokinesis</div><div class="desc">Division of the CYTOPLASM — produces two identical daughter cells.</div></div>
+    </div>
+
+    <div class="key-box">
+      <div class="label">📊 Result of Mitosis</div>
+      <strong>1 parent cell → 2 identical daughter cells</strong><br>
+      Daughter cells are <strong>diploid (2n)</strong> — same number of chromosomes as parent<br>
+      Chromosomes stay the SAME number (don't double or halve)<br>
+      Used for: growth, repair, asexual reproduction — produces <strong>body (somatic) cells</strong>
+    </div>
+
+    <div class="mem-trick"><div class="label">🧠 Memory Trick for Mitosis Stages</div><strong>PMAT: "People Meet And Talk"</strong><br>Prophase → Metaphase → Anaphase → Telophase</div>
+
+    <h3>Meiosis — Sexual Reproduction</h3>
+    <p>Meiosis produces <strong>sex cells (gametes)</strong> — sperm and eggs. It involves TWO rounds of division (Meiosis I and Meiosis II).</p>
+
+    <h4>Meiosis I (Homologous chromosomes separate)</h4>
+    <ul class="bullets">
+      <li><strong>Prophase I:</strong> Chromosomes condense; homologous pairs come together; crossing over may occur (genetic variation!)</li>
+      <li><strong>Metaphase I:</strong> Homologous pairs line up in the middle</li>
+      <li><strong>Anaphase I:</strong> Homologous chromosomes separate (chromatids stay together)</li>
+      <li><strong>Telophase I:</strong> Two cells form, each with HALF the chromosomes</li>
+    </ul>
+
+    <h4>Meiosis II (Sister chromatids separate)</h4>
+    <ul class="bullets">
+      <li><strong>Prophase II → Metaphase II → Anaphase II → Telophase II</strong></li>
+      <li>Sister chromatids separate — same as mitosis</li>
+      <li>End result: <strong>4 haploid (n) cells</strong> that are NOT identical</li>
+    </ul>
+
+    <h3>Mitosis vs. Meiosis Comparison</h3>
+    <table class="compare-table">
+      <tr><th>Feature</th><th>Mitosis</th><th>Meiosis</th></tr>
+      <tr><td>Purpose</td><td>Growth, repair, asexual reproduction</td><td>Sexual reproduction (make gametes)</td></tr>
+      <tr><td>Cells Produced</td><td>2 identical cells</td><td>4 non-identical cells</td></tr>
+      <tr><td>Chromosome #</td><td>Diploid (2n) — stays same</td><td>Haploid (n) — halved</td></tr>
+      <tr><td>Type of Cell</td><td>Body (somatic) cells</td><td>Sex (gamete) cells</td></tr>
+      <tr><td>Divisions</td><td>1</td><td>2</td></tr>
+      <tr><td>Genetic Variation</td><td>No</td><td>Yes (crossing over)</td></tr>
+    </table>
+
+    <h3>Diploid vs. Haploid</h3>
+    <ul class="bullets">
+      <li><strong>Diploid (2n):</strong> Full set of chromosomes. Human body cells = 46 chromosomes (23 pairs)</li>
+      <li><strong>Haploid (n):</strong> HALF the chromosomes. Human gametes = 23 chromosomes</li>
+      <li>If diploid # = 14, haploid # = 7</li>
+      <li>If haploid # = 32, diploid # = 64</li>
+      <li>Humans: 46 chromosomes organized into 23 pairs</li>
+    </ul>
+
+  </div>
+</div>
+
+<!-- ===================== UNIT 8: GENETICS ===================== -->
+<div class="unit color-gen" id="gen">
+  <div class="unit-header">
+    <h2>🧬 Unit 8: Genetics & Heredity (Mendel)</h2>
+    <div class="pct">Exam Weight: 6% — Ch. 9: Patterns of Inheritance</div>
+  </div>
+  <div class="unit-body">
+
+    <h3>Key Vocabulary</h3>
+    <table class="def-table">
+      <tr><th>Term</th><th>Definition</th></tr>
+      <tr><td class="term">Genetics</td><td>The study of heredity — how traits are passed from parents to offspring</td></tr>
+      <tr><td class="term">Gene</td><td>A segment of DNA that codes for a specific trait; factors passed down to offspring</td></tr>
+      <tr><td class="term">Allele</td><td>Different forms of a gene (e.g., round vs. wrinkled)</td></tr>
+      <tr><td class="term">Genotype</td><td>The genetic makeup of a trait — the actual allele combination (e.g., Rr, RR, rr)</td></tr>
+      <tr><td class="term">Phenotype</td><td>The physical feature that shows — the visible trait (e.g., round seeds, purple flowers)</td></tr>
+      <tr><td class="term">Dominant Trait</td><td>The allele that is expressed/shown when present (capital letter, e.g., R)</td></tr>
+      <tr><td class="term">Recessive Trait</td><td>The allele that is hidden/carried — only shows when homozygous recessive (lowercase, e.g., r)</td></tr>
+      <tr><td class="term">Homozygous</td><td>Two identical alleles (e.g., RR or rr)</td></tr>
+      <tr><td class="term">Heterozygous</td><td>Two different alleles (e.g., Rr)</td></tr>
+    </table>
+
+    <h3>Punnett Squares — Monohybrid Cross</h3>
+    <p>Use upper/lowercase letters for dominant/recessive crosses.</p>
+
+    <div class="punnett-example">
+      <h4>Example 1: Homozygous Round (RR) × Homozygous Wrinkled (rr)</h4>
+      <div class="pgrid">
+        <div class="header"></div><div class="header">R</div><div class="header">R</div>
+        <div class="header">r</div><div>Rr</div><div>Rr</div>
+        <div class="header">r</div><div>Rr</div><div>Rr</div>
+      </div>
+      <p><strong>Genotypes:</strong> 100% Rr &nbsp;|&nbsp; <strong>Phenotypes:</strong> 100% Round (Rr is dominant)</p>
+    </div>
+
+    <div class="punnett-example">
+      <h4>Example 2: Heterozygous Purple (Pp) × Heterozygous Purple (Pp) — Purple dominant over white</h4>
+      <div class="pgrid">
+        <div class="header"></div><div class="header">P</div><div class="header">p</div>
+        <div class="header">P</div><div>PP</div><div>Pp</div>
+        <div class="header">p</div><div>Pp</div><div>pp</div>
+      </div>
+      <p><strong>Genotypes:</strong> 25% PP, 50% Pp, 25% pp (1:2:1 ratio)<br>
+      <strong>Phenotypes:</strong> 75% Purple (PP + Pp), 25% White (pp) — 3:1 ratio</p>
+    </div>
+
+    <h3>Incomplete Dominance</h3>
+    <p>Neither allele is completely dominant — the heterozygous phenotype is a <strong>blend</strong> of the two homozygous phenotypes.</p>
+    <ul class="bullets">
+      <li>Example: Red flowers × White flowers → <strong>Pink flowers</strong></li>
+      <li>Creates a <strong>third phenotype</strong></li>
+      <li>For Punnett squares with incomplete dominance: use <strong>ALL UPPERCASE letters</strong> (e.g., Rᴿ × Rᵂ)</li>
+    </ul>
+
+    <h3>Codominance</h3>
+    <p>When an organism has <strong>2 different dominant alleles</strong> and <strong>BOTH</strong> show up at the <strong>same time</strong> (not blended).</p>
+    <ul class="bullets">
+      <li>Example: "Gray" cows (black AND white patches visible simultaneously)</li>
+      <li>Human example: Cholesterol levels (both high and low cholesterol proteins present)</li>
+    </ul>
+
+    <div class="warn-box">
+      <div class="label">⚠️ Incomplete Dominance vs. Codominance</div>
+      <strong>Incomplete Dominance:</strong> Traits BLEND → new intermediate phenotype (red + white = pink)<br>
+      <strong>Codominance:</strong> BOTH traits show together → no blending (red AND white patches on same organism)
+    </div>
+
+    <h3>Polygenic Traits</h3>
+    <ul class="bullets">
+      <li>Traits determined by <strong>more than two genes</strong> (multiple gene pairs)</li>
+      <li>Also affected by the <strong>environment</strong></li>
+      <li>Show a range/continuum of phenotypes</li>
+      <li>Human examples: height, eye shape, dimples, hairline, freckles, earlobes, skin color</li>
+    </ul>
+
+    <h3>Dihybrid Cross (9:3:3:1 Ratio)</h3>
+    <p>Tracking TWO traits at once. If both parents are heterozygous for both traits, the phenotype ratio is <strong>9:3:3:1</strong>.</p>
+    <div class="key-box">
+      <div class="label">Example: TtHh × TtHh (Trotter T dominant; Straight mane H dominant)</div>
+      Expected phenotype ratio: <strong>9 T_H_: 3 T_hh : 3 ttH_ : 1 tthh</strong> = 9:3:3:1
+    </div>
+
+    <h3>Blood Type (Multiple Alleles + Codominance)</h3>
+    <table class="def-table">
+      <tr><th>Blood Type</th><th>Genotype(s)</th><th>Notes</th></tr>
+      <tr><td class="term">Type A</td><td>I^A I^A or I^A i</td><td>I^A is dominant over i</td></tr>
+      <tr><td class="term">Type B</td><td>I^B I^B or I^B i</td><td>I^B is dominant over i</td></tr>
+      <tr><td class="term">Type AB</td><td>I^A I^B</td><td>Codominant — both A and B expressed</td></tr>
+      <tr><td class="term">Type O</td><td>ii</td><td>Recessive — no A or B antigens</td></tr>
+    </table>
+
+    <h3>Pedigrees</h3>
+    <ul class="bullets">
+      <li>Purpose: Shows the presence or absence of a trait across generations in a family</li>
+      <li>Square = male | Circle = female | Shaded = has the trait | Half-shaded = carrier</li>
+      <li><strong>Carrier:</strong> Has the trait (allele) but does NOT show it (Bb = has the trait gene, shows brown hair, carries blonde)</li>
+      <li>If a parent generation has a recessive offspring, at least one parent must be <strong>heterozygous</strong></li>
+      <li>Generations labeled with Roman numerals (I, II, III...); individuals numbered within each generation</li>
+    </ul>
+
+  </div>
+</div>
+
+<!-- ===================== UNIT 9: DNA, RNA & PROTEIN SYNTHESIS ===================== -->
+<div class="unit color-dna" id="dna">
+  <div class="unit-header">
+    <h2>🧪 Unit 9: DNA, RNA & Protein Synthesis</h2>
+    <div class="pct">Exam Weight: 7% — Ch. 10: Molecular Biology of the Gene</div>
+  </div>
+  <div class="unit-body">
+
+    <h3>DNA Structure</h3>
+    <ul class="bullets">
+      <li>DNA = <strong>Deoxyribonucleic Acid</strong></li>
+      <li>Located in the <strong>nucleus</strong> (eukaryotes) | <strong>floating free</strong> in cytoplasm (prokaryotes)</li>
+      <li>Structure: <strong>Double helix</strong> (like a twisted ladder)</li>
+      <li>Made of <strong>nucleotides</strong>, each containing: a phosphate group, a deoxyribose sugar, and a nitrogenous base</li>
+      <li>The "rungs" of the ladder = <strong>base pairs</strong> held together by hydrogen bonds</li>
+      <li>The "rails" = sugar-phosphate backbone</li>
+    </ul>
+
+    <div class="key-box">
+      <div class="label">🔑 Base Pairing Rules (Chargaff's Rules)</div>
+      <strong>A pairs with T</strong> (Adenine — Thymine)<br>
+      <strong>C pairs with G</strong> (Cytosine — Guanine)<br>
+      Example: If one strand reads ACTGGC → complementary strand reads TGACCG
+    </div>
+
+    <h3>Key Scientists in DNA Discovery</h3>
+    <table class="def-table">
+      <tr><th>Scientist</th><th>Contribution</th></tr>
+      <tr><td class="term">Griffith</td><td>Discovered "transformation" — one type of bacteria changed permanently into another (S strain → R strain)</td></tr>
+      <tr><td class="term">Avery, Hershey & Chase</td><td>Proved DNA (not protein) is the genetic material. Used radioactive markers: P-32 (labels DNA) and S-35 (labels protein)</td></tr>
+      <tr><td class="term">Chargaff</td><td>Discovered base pairing rules: A=T and C=G</td></tr>
+      <tr><td class="term">Rosalind Franklin</td><td>Used X-ray crystallography to study DNA structure</td></tr>
+      <tr><td class="term">Watson & Crick</td><td>Used Franklin's data to determine DNA is a <strong>double helix</strong></td></tr>
+    </table>
+
+    <h3>DNA Replication</h3>
+    <p>DNA replication produces an exact copy of the DNA before cell division.</p>
+    <ol class="steps">
+      <li><strong>Enzyme unzips</strong> the DNA double helix by breaking hydrogen bonds between base pairs</li>
+      <li><strong>DNA polymerase</strong> reads each strand and joins new complementary nucleotides</li>
+      <li>Two new double-stranded DNA molecules are produced — each with one <strong>old strand and one new strand</strong> (semi-conservative replication)</li>
+    </ol>
+
+    <h3>DNA vs. RNA Comparison</h3>
+    <table class="compare-table">
+      <tr><th>Feature</th><th>DNA</th><th>RNA</th></tr>
+      <tr><td>Sugar</td><td>Deoxyribose</td><td>Ribose</td></tr>
+      <tr><td>Bases</td><td>A, T, C, G</td><td>A, <strong>U</strong>, C, G (Uracil instead of Thymine)</td></tr>
+      <tr><td>Strands</td><td>Double-stranded</td><td>Single-stranded</td></tr>
+      <tr><td>Location</td><td>Nucleus</td><td>Cytoplasm (mostly)</td></tr>
+      <tr><td>Function</td><td>Genetic blueprint</td><td>Produces proteins</td></tr>
+    </table>
+
+    <h3>3 Types of RNA</h3>
+    <ul class="bullets">
+      <li><strong>mRNA (Messenger RNA):</strong> Carries instructions from DNA to the ribosome</li>
+      <li><strong>rRNA (Ribosomal RNA):</strong> Forms the subunits of ribosomes</li>
+      <li><strong>tRNA (Transfer RNA):</strong> Carries specific amino acids to the ribosome during translation</li>
+    </ul>
+
+    <h3>Protein Synthesis — Transcription & Translation</h3>
+    <h4>Step 1: Transcription (DNA → mRNA) — happens in the NUCLEUS</h4>
+    <ol class="steps">
+      <li>DNA unzips in a specific region (gene)</li>
+      <li><strong>RNA polymerase</strong> reads the DNA template strand and builds a complementary mRNA strand</li>
+      <li>RNA uses U (Uracil) instead of T (Thymine)</li>
+      <li>mRNA leaves the nucleus and travels to a ribosome</li>
+    </ol>
+    <div class="key-box">
+      <div class="label">Example: Transcription</div>
+      DNA template: A-G-C-C-A-G<br>
+      mRNA produced: U-C-G-G-U-C
+    </div>
+
+    <h4>Step 2: Translation (mRNA → Protein) — happens at the RIBOSOME in CYTOPLASM</h4>
+    <ol class="steps">
+      <li>mRNA attaches to a ribosome. Translation starts at the <strong>start codon AUG</strong></li>
+      <li>tRNA brings amino acids; each tRNA has an <strong>anticodon</strong> that matches the mRNA <strong>codon</strong></li>
+      <li>Amino acids are joined together forming a polypeptide chain</li>
+      <li>Translation stops at a <strong>stop codon</strong> (UAA, UAG, or UGA)</li>
+      <li>The polypeptide folds into a protein</li>
+    </ol>
+
+    <div class="key-box">
+      <div class="label">🔑 Key Terms</div>
+      <strong>Codon:</strong> A sequence of THREE bases on mRNA that corresponds to ONE amino acid (e.g., AUG = Methionine/start)<br>
+      <strong>Anticodon:</strong> The three complementary bases on tRNA that match the mRNA codon
+    </div>
+
+    <h3>Mutations</h3>
+    <p>A mutation is a <strong>change in the DNA sequence</strong>. Mutations are NOT always harmful — some are neutral or even beneficial.</p>
+    <table class="def-table">
+      <tr><th>Mutation Type</th><th>Description</th><th>Effect</th></tr>
+      <tr><td class="term">Substitution</td><td>One base replaced by another</td><td>May change one amino acid or be silent</td></tr>
+      <tr><td class="term">Insertion</td><td>An extra base is added</td><td>Frameshift — shifts all codons downstream (often drastic)</td></tr>
+      <tr><td class="term">Deletion</td><td>A base is removed</td><td>Frameshift — shifts all codons downstream (often drastic)</td></tr>
+    </table>
+
+    <h3>Human Heredity — Sex Chromosomes & Disorders</h3>
+    <ul class="bullets">
+      <li>Female: <strong>XX</strong> | Male: <strong>XY</strong></li>
+      <li><strong>Sex-linked traits</strong> = on the X chromosome (males more affected since they have only one X)</li>
+      <li>Colorblindness is a sex-linked <strong>recessive</strong> trait on the X chromosome</li>
+    </ul>
+
+    <h4>Nondisjunction — Chromosomal Disorders</h4>
+    <p>Nondisjunction = chromosomes <strong>fail to separate</strong> during meiosis → abnormal number of chromosomes</p>
+    <table class="def-table">
+      <tr><th>Disorder</th><th>Chromosome Issue</th><th>Type</th></tr>
+      <tr><td class="term">Down Syndrome</td><td>Extra chromosome 21 (trisomy 21)</td><td>Autosomal</td></tr>
+      <tr><td class="term">Turner Syndrome</td><td>Only one X chromosome (XO) in females</td><td>Sex chromosome</td></tr>
+      <tr><td class="term">Klinefelter Syndrome</td><td>Extra X chromosome in males (XXY)</td><td>Sex chromosome</td></tr>
+    </table>
+
+    <h4>Autosomal Dominant vs. Autosomal Recessive Disorders</h4>
+    <table class="def-table">
+      <tr><th></th><th>Autosomal Dominant</th><th>Autosomal Recessive</th></tr>
+      <tr><td class="term">Example</td><td>Huntington's Disease</td><td>Tay-Sachs, Sickle Cell Anemia</td></tr>
+      <tr><td class="term">Need to show trait?</td><td>Only ONE dominant allele needed</td><td>Need TWO recessive alleles</td></tr>
+      <tr><td class="term">Carriers?</td><td>No carriers — if you have the allele, you show it</td><td>Yes — carriers have one recessive allele but don't show the trait</td></tr>
+    </table>
+
+    <p><strong>Karyotype:</strong> A diagram showing the complete diploid set of chromosomes — used to detect chromosomal abnormalities like Down syndrome.</p>
+
+  </div>
+</div>
+
+<!-- ===================== UNIT 10: EVOLUTION ===================== -->
+<div class="unit color-evo" id="evo">
+  <div class="unit-header">
+    <h2>🦕 Unit 10: Evolution & Speciation</h2>
+    <div class="pct">Exam Weight: 18% — Ch. 13, 14, 15: Evolution, Speciation, Origin of Life</div>
+  </div>
+  <div class="unit-body">
+
+    <h3>Key Vocabulary</h3>
+    <table class="def-table">
+      <tr><th>Term</th><th>Definition</th></tr>
+      <tr><td class="term">Evolution</td><td>The process in which populations gradually change over time</td></tr>
+      <tr><td class="term">Species</td><td>A group of similar organisms that can breed and produce fertile offspring</td></tr>
+      <tr><td class="term">Adaptation</td><td>Heritable characteristics that increase an organism's survivability/fitness in its environment</td></tr>
+      <tr><td class="term">Fossils</td><td>Preserved remains or traces of organisms from the past</td></tr>
+      <tr><td class="term">Homologous Structures</td><td>Structures with SIMILAR anatomy/structure that evolved from a common ancestor (suggest common ancestry)</td></tr>
+      <tr><td class="term">Analogous Structures</td><td>Structures with SIMILAR function but different ancestry (evolved independently)</td></tr>
+      <tr><td class="term">Vestigial Structures</td><td>Structures that are no longer used/functional but are still present (remnants of evolution)</td></tr>
+    </table>
+
+    <h3>Darwin's Theory of Natural Selection</h3>
+    <p>Developed by <strong>Charles Darwin</strong> — organisms most suited to their environment survive and reproduce.</p>
+
+    <h4>4 Parts of Natural Selection</h4>
+    <ul class="bullets">
+      <li><strong>Variation:</strong> Variation exists within populations</li>
+      <li><strong>Inheritance:</strong> Variations are inherited (passed to offspring)</li>
+      <li><strong>Population Growth:</strong> Organisms produce more offspring than can survive</li>
+      <li><strong>Differential Survival:</strong> Those with favorable variations survive better (survival of the fittest)</li>
+    </ul>
+
+    <h4>5 Major Arguments Supporting Darwin's Theory</h4>
+    <ol class="steps">
+      <li>Variation exists within populations</li>
+      <li>Organisms produce more offspring than can survive</li>
+      <li>Survival of the fittest — those better adapted survive</li>
+      <li>Variations are inherited and passed to offspring</li>
+      <li>Populations will change over time</li>
+    </ol>
+
+    <h3>Darwin vs. Lamarck</h3>
+    <table class="compare-table">
+      <tr><th>Feature</th><th>Lamarck (WRONG)</th><th>Darwin (CORRECT)</th></tr>
+      <tr><td>Theory</td><td>Acquired characteristics (traits changed during lifetime) are inherited</td><td>Natural selection — organisms with favorable inherited traits survive and reproduce</td></tr>
+      <tr><td>Giraffe Example</td><td>Giraffes stretched their necks longer; offspring inherited longer necks</td><td>Giraffes with naturally longer necks survived better and passed on long-neck genes</td></tr>
+      <tr><td>Problem</td><td>Acquired traits are NOT passed on — wrong!</td><td>Supported by genetics and observation</td></tr>
+    </table>
+
+    <h3>Evidence of Evolution</h3>
+    <ul class="bullets">
+      <li><strong>Fossil record:</strong> Shows progression of life forms over time</li>
+      <li><strong>Homologous structures:</strong> Human arm, cat leg, whale flipper, bat wing — similar bone structure → common ancestor</li>
+      <li><strong>DNA evidence:</strong> Universal genetic code provides evidence of common ancestors. More similar DNA = more closely related</li>
+      <li><strong>Embryological evidence:</strong> Embryos of different species look very similar early in development — suggests common ancestry</li>
+    </ul>
+
+    <h3>Types of Natural Selection</h3>
+    <table class="def-table">
+      <tr><th>Type</th><th>What Happens</th><th>Graph Shape</th></tr>
+      <tr><td class="term">Directional Selection</td><td>One extreme phenotype is favored — population shifts toward that extreme</td><td>Bell curve shifts left or right</td></tr>
+      <tr><td class="term">Stabilizing Selection</td><td>The middle/average phenotype is favored — extremes eliminated</td><td>Bell curve gets narrower/taller in middle</td></tr>
+      <tr><td class="term">Disruptive Selection</td><td>Both extreme phenotypes are favored — middle eliminated</td><td>Bell curve splits into two humps</td></tr>
+    </table>
+
+    <h3>Population Genetics</h3>
+    <ul class="bullets">
+      <li><strong>Gene pool:</strong> All the genes present in a population</li>
+      <li><strong>Genetic drift:</strong> Random change in allele frequency (especially in small populations)</li>
+      <li><strong>Bottleneck effect:</strong> A small population from a larger one migrates to a new area — changes allele frequency</li>
+      <li><strong>Founder effect:</strong> A reduction in population causes a reduction in genetic variation</li>
+    </ul>
+
+    <h3>Hardy-Weinberg Equilibrium (Genetic Equilibrium)</h3>
+    <p>Allele frequencies do NOT change when these 5 conditions are met (no evolution occurring):</p>
+    <ul class="bullets">
+      <li>No mutations</li>
+      <li>Random mating</li>
+      <li>Large population size</li>
+      <li>No immigration or emigration</li>
+      <li>No natural selection</li>
+    </ul>
+    <div class="tip">If ANY of these conditions is violated, evolution IS occurring in that population.</div>
+
+    <h3>Speciation — Formation of New Species</h3>
+    <p><strong>Speciation:</strong> The process that results in a new species. Requires <strong>reproductive isolation</strong> — two populations can no longer interbreed.</p>
+
+    <h4>3 Types of Reproductive Isolation</h4>
+    <table class="def-table">
+      <tr><th>Type</th><th>Description</th><th>Example</th></tr>
+      <tr><td class="term">Geographic Isolation</td><td>Physical barrier separates populations (mountains, rivers, oceans)</td><td>Squirrels separated by Grand Canyon</td></tr>
+      <tr><td class="term">Behavioral Isolation</td><td>Populations don't mate due to different mating behaviors/rituals</td><td>Different bird songs</td></tr>
+      <tr><td class="term">Temporal Isolation</td><td>Populations mate at different times (seasons, times of day)</td><td>Two plant species flowering in different seasons</td></tr>
+    </table>
+
+  </div>
+</div>
+
+<!-- ===================== UNIT 11: ECOLOGY ===================== -->
+<div class="unit color-eco" id="eco">
+  <div class="unit-header">
+    <h2>🌍 Unit 11: Ecology</h2>
+    <div class="pct">Exam Weight: 23% — Ch. 34, 36, 37: Biosphere, Population Ecology, Communities & Ecosystems</div>
+  </div>
+  <div class="unit-body">
+
+    <h3>What is Ecology?</h3>
+    <p><strong>Ecology:</strong> The study of interactions between organisms and their environment.</p>
+    <ul class="bullets">
+      <li><strong>Biotic factors:</strong> LIVING components of the environment (organisms)</li>
+      <li><strong>Abiotic factors:</strong> NON-LIVING components (temperature, water, sunlight, soil)</li>
+    </ul>
+
+    <h3>Symbiotic Relationships</h3>
+    <table class="def-table">
+      <tr><th>Relationship</th><th>Who Benefits?</th><th>Example</th></tr>
+      <tr><td class="term">Mutualism</td><td>BOTH organisms benefit (+/+)</td><td>Bees and flowers (bee gets nectar; flower gets pollinated)</td></tr>
+      <tr><td class="term">Commensalism</td><td>ONE benefits; the other is NOT affected (+/0)</td><td>Birds nesting in trees</td></tr>
+      <tr><td class="term">Parasitism</td><td>ONE benefits; the other is HARMED (+/−)</td><td>Ticks on a dog</td></tr>
+      <tr><td class="term">Predator/Prey</td><td>Predator hunts/eats the prey</td><td>Wolf and deer</td></tr>
+    </table>
+
+    <h3>Autotrophs vs. Heterotrophs</h3>
+    <table class="compare-table">
+      <tr><th>Feature</th><th>Autotrophs (Producers)</th><th>Heterotrophs (Consumers)</th></tr>
+      <tr><td>Food</td><td>Produce their OWN food</td><td>Must CONSUME other organisms for energy</td></tr>
+      <tr><td>Examples</td><td>Sunflowers, plants, algae</td><td>Mouse, human, wolf</td></tr>
+    </table>
+
+    <h3>Types of Consumers</h3>
+    <ul class="bullets">
+      <li><strong>Herbivore:</strong> Eats only plants</li>
+      <li><strong>Carnivore:</strong> Eats only meat (other animals)</li>
+      <li><strong>Omnivore:</strong> Eats both plants and animals</li>
+      <li><strong>Decomposers:</strong> Break down dead organic matter and release chemicals back into the environment</li>
+    </ul>
+
+    <h3>Food Chains & Food Webs</h3>
+    <ul class="bullets">
+      <li><strong>Food chain:</strong> Single pathway of energy transfer (e.g., blossom → bee → bear)</li>
+      <li><strong>Food web:</strong> Multiple interconnected food chains</li>
+      <li>The ultimate source of energy for almost all food webs = <strong>the Sun</strong></li>
+      <li><strong>Trophic levels:</strong> The hierarchy of an ecosystem based on feeding position</li>
+    </ul>
+
+    <h4>Trophic Level Names:</h4>
+    <ul class="bullets">
+      <li>Level 1 — <strong>Producers</strong> (plants/autotrophs)</li>
+      <li>Level 2 — <strong>Primary consumers</strong> (herbivores — eat producers)</li>
+      <li>Level 3 — <strong>Secondary consumers</strong> (eat primary consumers)</li>
+      <li>Level 4 — <strong>Tertiary consumers</strong></li>
+      <li>Level 5 — <strong>Quaternary consumers</strong></li>
+    </ul>
+
+    <h3>Energy Pyramid</h3>
+    <ul class="bullets">
+      <li>Energy <strong>decreases</strong> as it moves up the food chain (about 10% is passed on at each level)</li>
+      <li><strong>Most energy</strong> is at the bottom (producers)</li>
+      <li><strong>Least energy</strong> is at the top (highest consumers)</li>
+      <li>Energy is lost as heat at each trophic level</li>
+    </ul>
+    <div class="key-box">
+      <div class="label">Example from Review — Oak Tree Food Web</div>
+      <strong>Producers:</strong> Blossoms, nuts, bark, leaves (OAK)<br>
+      <strong>Primary consumers (herbivores):</strong> Mice, rabbits, insects<br>
+      <strong>Secondary consumers:</strong> Deer, wolf, toad<br>
+      <strong>Food chain example:</strong> Blossom → bee → bear<br>
+      <strong>Most energy:</strong> Leaves (bottom) | <strong>Least energy:</strong> Bear (top)
+    </div>
+
+    <h3>Population Ecology</h3>
+    <ul class="bullets">
+      <li><strong>Carrying capacity (K):</strong> The maximum population size that an environment can support with available resources</li>
+      <li><strong>Weather:</strong> Day-to-day atmospheric conditions</li>
+      <li><strong>Climate:</strong> Long-term average weather conditions of a region</li>
+    </ul>
+
+    <h3>Significance of Bacteria/Decomposers in the Environment</h3>
+    <p>Decomposers break down dead organisms and release chemicals back into the environment, making nutrients available again for producers to use.</p>
+
+    <h3>Nutrient Cycles</h3>
+    <table class="def-table">
+      <tr><th>Cycle</th><th>Key Steps</th></tr>
+      <tr><td class="term">Water Cycle</td><td>Evaporation → Condensation → Precipitation → Collection (runoff)</td></tr>
+      <tr><td class="term">Nitrogen Cycle</td><td>Nitrogen fixation (N₂ → usable N by nitrogen-fixing bacteria) → uptake by plants → consumers eat plants → decomposers → denitrification (back to N₂)</td></tr>
+      <tr><td class="term">Carbon Cycle</td><td>CO₂ → photosynthesis → glucose → cellular respiration → CO₂ | Also: combustion releases CO₂; organisms die → decay → fossil fuels</td></tr>
+    </table>
+
+    <div class="key-box">
+      <div class="label">Deep Ocean Energy</div>
+      Organisms at the bottom of the ocean (no sunlight) get energy through <strong>chemosynthesis</strong> — using chemicals from hydrothermal vents instead of sunlight.
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== UNIT 12: FETAL PIG ===================== -->
+<div class="unit color-pig" id="pig">
+  <div class="unit-header">
+    <h2>🐷 Unit 12: Fetal Pig Dissection</h2>
+    <div class="pct">Exam Weight: 4%</div>
+  </div>
+  <div class="unit-body">
+
+    <h3>Digestive System Structures</h3>
+    <table class="def-table">
+      <tr><th>#</th><th>Structure</th><th>Function / Description</th></tr>
+      <tr><td>1</td><td class="term">Esophagus</td><td>Tube that carries food from mouth to stomach</td></tr>
+      <tr><td>2</td><td class="term">Liver</td><td>Largest organ; produces bile for fat digestion; detoxification</td></tr>
+      <tr><td>3</td><td class="term">Gall Bladder</td><td>Stores bile (lies underneath the liver)</td></tr>
+      <tr><td>4</td><td class="term">Bile Duct</td><td>Empties bile from gall bladder into the duodenum</td></tr>
+      <tr><td>5</td><td class="term">Stomach</td><td>Breaks down food with acid and enzymes</td></tr>
+      <tr><td>6</td><td class="term">Duodenum</td><td>First/straight part of the small intestine just after the stomach</td></tr>
+      <tr><td>7</td><td class="term">Pancreas</td><td>Bumpy structure under the stomach; produces digestive enzymes and insulin</td></tr>
+      <tr><td>8</td><td class="term">Small Intestine</td><td>Where most digestion and nutrient absorption occurs</td></tr>
+      <tr><td>9</td><td class="term">Spleen</td><td>Filters blood; part of immune system</td></tr>
+      <tr><td>10</td><td class="term">Cecum</td><td>A branch/pouch of the large intestine; a dead end</td></tr>
+      <tr><td>11</td><td class="term">Large Intestine</td><td>Absorbs water; forms and stores feces</td></tr>
+      <tr><td>12</td><td class="term">Rectum</td><td>Last stretch of large intestine before the anus</td></tr>
+      <tr><td>13</td><td class="term">Umbilical Arteries</td><td>Carried blood from fetus to placenta</td></tr>
+    </table>
+
+    <h3>Additional Structures</h3>
+    <table class="def-table">
+      <tr><th>Structure</th><th>Function</th></tr>
+      <tr><td class="term">Pyloric Sphincter Valve</td><td>Opening (valve) between the stomach and small intestine</td></tr>
+      <tr><td class="term">Diaphragm</td><td>Separates the thoracic and abdominal cavity; aids breathing</td></tr>
+      <tr><td class="term">Mesentery</td><td>Membrane that holds/supports the coils of the small intestine</td></tr>
+      <tr><td class="term">Bladder</td><td>Lies between the two umbilical vessels; stores urine</td></tr>
+    </table>
+
+    <div class="tip">Know the ORDER food travels: Esophagus → Stomach → Duodenum (small intestine start) → Small intestine → Cecum → Large intestine → Rectum → Anus</div>
+
+  </div>
+</div>
+
+<!-- FINAL TIPS -->
+<div style="max-width:900px; margin: 30px auto 50px; background: linear-gradient(135deg, #1a365d, #2b6cb0); border-radius: 12px; padding: 30px; color: white; text-align: center;">
+  <h2 style="font-size:1.6em; margin-bottom:15px;">🎯 Final Exam Tips</h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; text-align:left;">
+    <div style="background:rgba(255,255,255,0.15); border-radius:8px; padding:15px;"><strong>Biggest Units (study most)</strong><br>Ecology 23% · Evolution 18% · Macromolecules/Cells 9% each</div>
+    <div style="background:rgba(255,255,255,0.15); border-radius:8px; padding:15px;"><strong>Punnett Square Rules</strong><br>Regular → upper/lowercase · Incomplete dominance → ALL uppercase · Codominance → both show · Di-hybrid = 9:3:3:1</div>
+    <div style="background:rgba(255,255,255,0.15); border-radius:8px; padding:15px;"><strong>Always remember</strong><br>Never say hypothesis is "true" — say "supported." Mitosis = 2 diploid · Meiosis = 4 haploid</div>
+    <div style="background:rgba(255,255,255,0.15); border-radius:8px; padding:15px;"><strong>Key Equations</strong><br>Photosynthesis: 6CO₂+6H₂O+Light→Glucose+6O₂<br>Respiration: Glucose+O₂→CO₂+H₂O+ATP</div>
+  </div>
+  <p style="margin-top:20px; opacity:0.9; font-size:0.95em;">Good luck on your finals! You've got this! 💪</p>
+</div>
+
+</body>
+</html>
